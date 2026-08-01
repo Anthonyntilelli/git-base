@@ -1,0 +1,21 @@
+# Sensitive
+*.passwd
+preseed.cfg
+*.no-git.*
+.env
+
+# secrets directories
+secrets/*
+
+## Allow Git to traverse directories
+!secrets/
+!secrets/.gitkeep
+
+# Editors
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+
+
+# TODO: Add project specific ignore fles (e.g. ansible or terraform)

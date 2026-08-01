@@ -1,0 +1,15 @@
+# example .dockeringore
+# VCS
+.git
+.gitignore
+.gitattributes
+
+# Env files / secrets
+.env
+.env.*
+.secrets.baseline
+secrets/
+
+# OS / editor junk
+.DS_Store
+*.swp

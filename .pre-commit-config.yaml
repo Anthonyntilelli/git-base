@@ -1,0 +1,44 @@
+---
+minimum_pre_commit_version: 4.5.1
+repos:
+- repo: https://github.com/pre-commit/pre-commit-hooks
+  rev: v6.0.0
+  hooks:
+  - id: check-added-large-files
+  - id: check-case-conflict
+  - id: check-executables-have-shebangs
+  - id: check-json
+  - id: check-shebang-scripts-are-executable
+  - id: check-symlinks
+  - id: check-toml
+  - id: check-yaml
+  - id: end-of-file-fixer
+  - id: no-commit-to-branch
+  - id: trailing-whitespace
+
+- repo: https://github.com/Yelp/detect-secrets
+  rev: v1.5.0
+  hooks:
+  - id: detect-secrets
+    args: ['--baseline', '.secrets.baseline']
+
+# - repo: https://github.com/ansible/ansible-lint.git
+#   rev: v26.6.0
+#   hooks:
+#   - id: ansible-lint
+#     files: \.(yaml|yml)$
+#     name: Ansible Lint
+#     args: [--project-dir, path/to/dir]
+#     stages: [pre-push]
+
+- repo: https://github.com/DavidAnson/markdownlint-cli2
+  rev: v0.23.2
+  hooks:
+  - id: markdownlint-cli2
+    stages: [pre-push]
+
+# - repo: https://github.com/shellcheck-py/shellcheck-py
+#   rev: v0.11.0.1
+#   hooks:
+#   - id: shellcheck
+#     stages: [pre-push]

@@ -1,0 +1,16 @@
+{
+  "name": "Dev Container - base template",
+  "build": {
+		"dockerfile": "Dockerfile"
+  },
+  "postCreateCommand": ".devcontainer/post-install.sh",
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"editorconfig.editorconfig",
+				"davidanson.vscode-markdownlint",
+				"streetsidesoftware.code-spell-checker"
+			]
+		}
+	}
+}

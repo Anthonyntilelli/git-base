@@ -1,0 +1,103 @@
+# Cheat Sheet
+
+Common commands to remember
+
+## uv Package Manager
+
+```bash
+# Check uv version
+uv --version
+
+# Upgrade uv
+uv self update
+```
+
+## Pre-commit Hooks
+
+```bash
+# Run pre-commit on all files
+pre-commit run --all-files
+
+# Run specific hook
+pre-commit run detect-secrets --all-files
+
+# Skip pre-commit for a commit
+git commit --no-verify
+```
+
+## Docker Development
+
+```bash
+# Build image with specific tag
+docker build -t local/homelab:latest .
+
+# Run container with interactive shell
+docker run -it --rm local/homelab bash
+
+# Run with volume mount for local code
+docker run -it --rm -v "$(pwd)/code:/workspace/code" local/homelab bash
+
+# View Docker logs
+docker logs container_id
+
+# Remove unused Docker images
+docker image prune
+```
+
+## Ansible
+
+```bash
+# Validate playbook syntax
+ansible-playbook -i inventory.no-git.txt playbook.yml --syntax-check
+
+# Run playbook with increased verbosity
+ansible-playbook -i inventory.no-git.txt playbook.yml -vv
+
+# Run specific role
+ansible-playbook -i inventory.no-git.txt playbook.yml --tags role_name
+
+# Skip specific tasks
+ansible-playbook -i inventory.no-git.txt playbook.yml --skip-tags skip_tag
+
+# List all hosts in inventory
+ansible-inventory -i inventory.no-git.txt --list
+
+# Test connectivity to hosts
+ansible all -i inventory.no-git.txt -m ping
+
+# Run ad-hoc command on all hosts
+ansible all -i inventory.no-git.txt -m shell -a "command_here"
+```
+
+## PKI and Certificates
+
+```bash
+# Generate password hash for sysadmin user
+mkpasswd --method=SHA-512 --rounds=500000
+
+# View certificate details
+openssl x509 -in cert.pem -text -noout
+
+# Verify certificate chain
+openssl verify -CAfile path/to/ca.cert.pem cert.pem
+
+# Check certificate expiration
+openssl x509 -enddate -noout -in cert.pem
+```
+
+## Network - WiFi Setup
+
+```bash
+nmcli radio wifi on
+nmcli device status
+nmcli device wifi list
+nmcli device wifi connect "SSID" password "PASSWORD"
+nmcli connection modify "SSID" connection.autoconnect yes
+```
+
+## SSH and Key Management
+
+```bash
+ssh-keyscan node.example.me >> ~/.ssh/known_hosts
+ssh-copy-id -i ~/.ssh/show_key.pub sysadmin@hostname_or_ip
+```
