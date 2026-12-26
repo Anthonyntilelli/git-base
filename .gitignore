@@ -17,5 +17,4 @@ secrets/*
 !.vscode/extensions.json
 !.vscode/launch.json
 
-
-# TODO: Add project specific ignore fles (e.g. ansible or terraform)
+# TODO: Add project specific ignore files (e.g. ansible or terraform)

@@ -11,9 +11,11 @@ RUN apt-get update && apt-get install -y locales && rm -rf /var/lib/apt/lists/* 
 ENV LANG=en_US.utf8
 
 # Install Tools
+# gpg        -> Needed for signed commits
 # libatomic1 -> Needed for pre-commit markdownlint-cli2
 # Shellckeck -> Used by pre-commit
 RUN apt-get update && apt-get install -y --no-install-recommends \
+    gpg \
     libatomic1 \
     shellcheck \
     git \
@@ -34,8 +36,9 @@ USER vscode
 # Install uv (Python package manager) as vscode user
 RUN wget -qO- https://astral.sh/uv/install.sh | sh
 
-# Pre-install tools with uv and set up the bnash completion
+# Pre-install tools with uv and set up the bash completion
 RUN /home/vscode/.local/bin/uv tool install pre-commit && \
     /home/vscode/.local/bin/uv generate-shell-completion bash >> ~/.bashrc && \
     /home/vscode/.local/bin/uvx --generate-shell-completion bash >> ~/.bashrc && \
+    /home/vscode/.local/bin/uv tool install detect-secrets && \
     /home/vscode/.local/bin/uv cache clean

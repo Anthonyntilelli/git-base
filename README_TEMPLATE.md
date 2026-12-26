@@ -58,27 +58,21 @@ committing sensitive values to git.
 ## Pre-commit
 
 Pre-commit hooks are used to enforce code quality and standards.
-Pre-commit is active by default in the devcontainer.
+Pre-commit is active in the devcontainer.
 
-1) Install pre-commit.
-2) Auto update pre-commit hooks:
+### Init Secrets in Pre-Commit
 
-    ```bash
-    pre-commit autoupdate
-    ```
-
-3) Run the below commands to install the git hooks.
-
-    ```bash
-    pre-commit install
-    ```
+Pre-commit expects a secrets.baseline to be generated.
+Run `detect-secrets scan > .secrets.baseline` to init secrets.
+Run `detect-secrets audit .secrets.baseline` to audit found secrets.
+Finally, run `git add .secrets.baseline`.
 
 ## Code Standards
 
-- LF line endings enforced via .gitattributes
-- pre-commit hooks are used to enforce style and check for errors
-  - Markdown linting with markdownlint-cli2
-  - Secrets are detected with detect-secrets
+- LF line endings enforced via .gitattributes.
+- pre-commit hooks are used to enforce style and check for errors.
+  - Markdown linting with markdownlint-cli2.
+  - Secrets are detected with detect-secrets.
 
 ## Authors
 

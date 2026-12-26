@@ -21,6 +21,15 @@ pre-commit run --all-files
 # Run specific hook
 pre-commit run detect-secrets --all-files
 
+# Auto update pre-commit hooks:
+pre-commit autoupdate
+
+# Run the below commands to install the git hooks.
+pre-commit install
+
+# Uninstall Git Hooks and de-activate pre-commit
+pre-commit uninstall
+
 # Skip pre-commit for a commit
 git commit --no-verify
 ```
@@ -29,13 +38,13 @@ git commit --no-verify
 
 ```bash
 # Build image with specific tag
-docker build -t local/homelab:latest .
+docker build -t local/<name>:latest .
 
 # Run container with interactive shell
-docker run -it --rm local/homelab bash
+docker run -it --rm local/<name> bash
 
 # Run with volume mount for local code
-docker run -it --rm -v "$(pwd)/code:/workspace/code" local/homelab bash
+docker run -it --rm -v "$(pwd)/code:/workspace/code" local/<name> bash
 
 # View Docker logs
 docker logs container_id

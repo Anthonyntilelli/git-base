@@ -10,18 +10,25 @@
 *.md   text eol=lf diff=markdown
 *.toml text eol=lf
 
-# Explicit binaries
+# Web Text Types
+*.css             text diff=css
+*.htm             text diff=html
+*.html            text diff=html
+*.xhtml           text diff=html
+
+# Docker
+Dockerfile        text
+
+# Image Binaries
+*.ico  binary
 *.png  binary
 *.jpg  binary
 *.jpeg binary
 *.gif  binary
+
+# Other binaries
 *.pdf  binary
 *.zip  binary
 *.gz   binary
 *.tar  binary
-*.wav  binary
-*.mp3  binary
-*.flac binary
-*.ogg  binary
-*.aiff binary
 *.enc  binary
