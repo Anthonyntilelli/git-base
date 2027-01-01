@@ -4,7 +4,7 @@
 #: Author       : Anthony Tilelli
 #: Description  : 
 #: Requirements : BASH 4.0+
-#: Env Varibles :
+#: Env Variables:
 #:              : `DEBUG` set this to 1,yes or true to enable debug mode
 #:              : `LOG_FILE` set this to control Log output
 #: Version      : Major.minor.patch (https://semver.org/)
@@ -16,7 +16,7 @@
 #:              : 5 Error on the parse_arg function
 ################ Script metadata ###############################################
 
-# sStrict mode
+# Strict mode
 # http://redsymbol.net/articles/unofficial-bash-strict-mode/
 # https://disconnected.systems/blog/another-bash-strict-mode/
 set -euo pipefail
@@ -226,11 +226,13 @@ function pre_flight_checks() {
   #@ DESCRIPTION: Check if needed CLI commands are in place.
   #@ USAGE: pre_flight_checks
 
-  # Check commands
-  if ! command -v realpath &> /dev/null
-  then
-    die 4 "realpath is missing, Install it please, and then run this tool again."
-  fi
+  local required_commands=(realpath)
+
+  for cmd in "${required_commands[@]}"; do
+    if ! command -v "$cmd" &>/dev/null; then
+      die 4 "$cmd is missing. Install it, then run this tool again."
+    fi
+  done
 
   return 0
 }
